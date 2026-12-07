@@ -4,6 +4,7 @@ from functools import wraps
 import modelo
 from modelo import guardar_venta, obtener_ventas, init_db, buscar_ventas_por_telefono, eliminar_venta, obtener_venta_por_id, actualizar_venta
 import hashlib
+from modelo import ventas_por_mes
 import os
 import qrcode
 import io
@@ -215,7 +216,12 @@ def ventas():
     else:
         ventas = modelo.obtener_ventas()
     return render_template('ventas.html', ventas=ventas, buscar_telefono=buscar_telefono, active='ventas')
-
+@app.route('/ventas-mes')
+@login_requerido
+def ventas_mes():
+    datos = ventas_por_mes()
+    return render_template('ventas_mes.html', datos=datos)
+    
 @app.route('/eliminar/<int:id>')
 @solo_admin
 def eliminar(id):
