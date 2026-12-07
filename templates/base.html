@@ -28,6 +28,9 @@
         <li class="nav-item">
           <a class="nav-link {% if active == 'ventas' %}active{% endif %}" href="/ventas">Ventas</a>
         </li>
+        <li class="nav-item">
+    <a class="nav-link {% if active == 'ventas-mes' %}active{% endif %}" href="/ventas-mes">Ventas por Mes</a>
+  </li>
         {% if session.get('usuario') %}
         <li class="nav-item">
           <span class="nav-link text-warning">{{ session.get('usuario') }} ({{ session.get('rol') }})</span>

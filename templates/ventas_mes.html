@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="container mt-4">
+  <h2 class="text-white">Ventas por Mes</h2>
+
+  <div class="card bg-dark text-white p-3">
+    <table class="table table-dark table-striped">
+      <tr>
+        <th>Mes</th>
+        <th>Cantidad</th>
+        <th>Total</th>
+      </tr>
+      {% for mes, cantidad, total in datos %}
+      <tr>
+        <td>{{ mes }}</td>
+        <td>{{ cantidad }}</td>
+        <td>${{ total }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="3">No hay ventas registradas</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <a href="/ventas" class="btn btn-secondary mt-3">Volver a Ventas</a>
+</div>
+{% endblock %}

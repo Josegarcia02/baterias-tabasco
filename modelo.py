@@ -137,3 +137,17 @@ def actualizar_venta(id, cliente, telefono, items, garantia):
         conn.execute('INSERT INTO venta_items (venta_id, bateria, precio) VALUES (?,?,?)', (id, bat, pre))
     conn.commit()
     conn.close()
+def ventas_por_mes():
+    conn = sqlite3.connect('baterias_tabasco.db')
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT strftime('%Y-%m', fecha) as mes,
+               COUNT(*) as cantidad,
+               SUM(cantidad * precio) as total
+        FROM ventas
+        GROUP BY mes
+        ORDER BY mes DESC
+    """)
+    datos = cur.fetchall()
+    conn.close()
+    return datos
