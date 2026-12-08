@@ -21,7 +21,13 @@
       <option value="LTH L-47-550">LTH L-47-550</option>
       <option value="LTH L-65-800">LTH L-65-800</option>
       <option value="LTH L-35-575">LTH L-35-575</option>
+      <option value="LTH 31T-700">LTH 31T-700</option>
+      <option value="LTH 31T-950">LTH 31T-950</option>
+      <option value="DURALAST 40S-320">DURALAST 40S-320</option>
+      <option value="DURALAST 99-400">DURALAST 99-400</option>
       <option value="DURALAST 22F-450">DURALAST 22F-450</option>
+      <option value="DURALAST 42-450">DURALAST 42-450</option>
+      <option value="DURALAST 51R-500">DURALAST 51-500</option>
       <option value="DURALAST 58-600">DURALAST 58-600</option>
       <option value="DURALAST 34-600">DURALAST 34-600</option>
       <option value="DURALAST 34/78-7500">DURALAST 34/78-750</option>
@@ -32,7 +38,9 @@
       <option value="DURALAST 65-800">DURALAST 65-800</option>
       <option value="DURALAST AGM 35-650">DURALAST AGM 35-650</option>
       <option value="DURALAST AGM 47-650">DURALAST AGM 47-650</option>  
-      <option value="DURALAST AGM 48/91-700">DURALAST AGM 48/91-700</option>`;
+      <option value="DURALAST AGM 48/91-700">DURALAST AGM 48/91-700</option>
+       <option value="DURALAST 31T-700">DURALAST 31T-700</option>`;
+       
   var actuales = [{% for i in venta['items'] %}{bateria: "{{ i.bateria }}", precio: "{{ i.precio }}"},{% endfor %}];
   function actualizaTotal() {
     var total = 0;
